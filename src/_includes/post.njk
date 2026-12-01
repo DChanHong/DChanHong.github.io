@@ -6,7 +6,8 @@ layout: base.njk
     <a class="back" href="/#journal-writing">← 전체 글</a>
     <p class="eyebrow">{{ category | escape }}</p>
     <h1>{{ title | displayTitle | escape }}</h1>
-    <p class="byline">성찬홍 <span>·</span> <time datetime="{{ page.date | isoDate }}">{{ page.date | dateLabel }}</time>
+    {% if showSummary %}<p class="post-summary">{{ description | escape }}</p>{% endif %}
+    <p class="byline"><a href="{{ site.authorUrl }}" rel="author">{{ site.author | escape }}</a> <span>·</span> <time datetime="{{ page.date | isoDate }}">{{ page.date | dateLabel }}</time>
       {% if updated and (updated | dateLabel) != (page.date | dateLabel) %}<span>·</span> 수정 {{ updated | dateLabel }}{% endif %}
     </p>
   </header>

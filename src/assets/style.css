@@ -35,6 +35,8 @@ h1, h2, h3 { word-break: keep-all; overflow-wrap: anywhere; }
 .summary { color: var(--muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; line-height: 1.62; }
 .byline, .article time { color: var(--muted); font-size: 14px; }
 .byline { display: inline-block; margin-top: 20px; }
+.post-summary { margin-top: 16px; color: var(--muted); line-height: 1.65; }
+.byline a:hover { text-decoration: underline; }
 .byline span { margin: 0 4px; }
 .archive { padding: 8px 0 78px; scroll-margin-top: 20px; }
 .archive-heading h2 { font-size: 32px; letter-spacing: -.06em; }

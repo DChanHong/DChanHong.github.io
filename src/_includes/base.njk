@@ -7,11 +7,20 @@
   <meta name="description" content="{{ (description or site.description) | escape }}">
   {% if draft %}<meta name="robots" content="noindex,nofollow">{% endif %}
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  {% set shareImage = preview or thumbnail or site.shareImage %}
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="{{ site.name | escape }}">
   <meta property="og:title" content="{{ (title or site.name) | escape }}">
   <meta property="og:description" content="{{ (description or site.description) | escape }}">
   <meta property="og:type" content="{% if category %}article{% else %}website{% endif %}">
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
-  {% if thumbnail %}<meta property="og:image" content="{{ site.url }}{{ preview or thumbnail }}">{% endif %}
+  <meta property="og:image" content="{{ site.url }}{{ shareImage | escape }}">
+  {% if not thumbnail %}<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{{ site.name | escape }}">{% endif %}
+  <meta name="twitter:card" content="summary_large_image">
+  {% if articleSchema and not draft %}<script type="application/ld+json">{{ articleSchema | jsonLd | safe }}</script>{% endif %}
   <link rel="stylesheet" href="/assets/style.css">
   <script>try { document.documentElement.dataset.theme = localStorage.getItem('hong-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch {}</script>
   <script src="/assets/site.js" defer></script>

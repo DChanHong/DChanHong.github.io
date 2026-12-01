@@ -3,6 +3,8 @@ export default function (config) {
     year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Seoul'
   });
   config.addPassthroughCopy('src/assets');
+  config.addPassthroughCopy('src/favicon.ico');
+  config.addFilter('jsonLd', data => JSON.stringify(data).replace(/</g, '\\u003c'));
   config.addFilter('dateLabel', value => dateFormat.format(new Date(value)));
   config.addFilter('isoDate', value => new Date(value).toISOString());
   config.addFilter('displayTitle', title => title.replace(/^\[AI (Agent|에이전트)\]\s*/i, ''));

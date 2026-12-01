@@ -1,7 +1,10 @@
 {
- "name":"성찬홍의 개발 기록",
- "url":"https://dchanhong.github.io",
- "description":"서비스를 만들며 마주한 문제와 선택, AI Agent로 넓혀가는 개발 경험을 기록합니다.",
- "portfolio":"https://portfolio.dev-hong.it.kr/",
- "github":"https://github.com/DChanHong"
+  "name": "성찬홍의 개발 기록",
+  "url": "https://dchanhong.github.io",
+  "description": "서비스를 만들며 마주한 문제와 선택, AI Agent로 넓혀가는 개발 경험을 기록합니다.",
+  "portfolio": "https://portfolio.dev-hong.it.kr/",
+  "github": "https://github.com/DChanHong",
+  "author": "성찬홍",
+  "authorUrl": "https://portfolio.dev-hong.it.kr/resume",
+  "shareImage": "/assets/blog-share.png"
 }

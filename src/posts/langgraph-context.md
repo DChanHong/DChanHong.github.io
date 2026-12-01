@@ -1,6 +1,7 @@
 ---
 title: "[AI Agent] LangGraph 도입: Tool보다 먼저 정리해야 했던 Context"
-description: "직접 만든 Tool 기반 Agent에서 후속 질문 context 문제를 해결하기 위해 LangGraph를 작게 도입했습니다. selected_game 중심의 Compact Context 설계와 저장·복원, SSE 계약을 유지한 적용 과정을 정리합니다."
+description: "KBO Mate에서 이용자가 방금 조회한 경기의 시작 시간을 다시 물으면, 어떤 경기를 뜻하는지 알아야 했습니다. LangGraph가 경기 한 건의 조회 결과를 selected_game에 저장하고 다음 질문에서 꺼내 쓰도록 한 과정을 정리했습니다."
+showSummary: true
 date: "2026-09-02T07:13:42.272Z"
 updated: "2026-11-30T21:54:21.202Z"
 category: "AI Agent"

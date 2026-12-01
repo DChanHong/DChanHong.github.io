@@ -2,28 +2,24 @@
 layout: base.njk
 ---
 {% set notes = collections.articles | currentPosts %}
-<div id="notes" class="wrap home">
-  {% for post in notes %}
-    {% if post.data.startHere %}
-      <section class="project-intro" aria-labelledby="project-title">
-        <p class="eyebrow">새 프로젝트 · 첫 설계 질문</p>
-        <h1 id="project-title">{{ post.data.title | escape }}</h1>
-        <p class="project-lead">{{ post.data.description | escape }}</p>
-        <a class="start-link" href="{{ post.url }}">설계 노트 읽기 <span aria-hidden="true">→</span></a>
-      </section>
-    {% endif %}
-  {% endfor %}
-  {% set recent = notes | followupNotes %}
-  {% if recent | length %}
-    <section class="notes" aria-labelledby="notes-title">
+{% set archive = collections.articles | archivePosts %}
+<div class="wrap home">
+  <header class="journal-intro">
+    <h1>AI Agent 개발 노트</h1>
+    <p>사용자의 요청을 받아 도구를 호출하고, 그 결과로 답하는 과정을 공부합니다. 새 프로젝트를 준비하며 생긴 질문과 직접 검증한 내용을 여기에 기록합니다.</p>
+  </header>
+  {% if notes | length %}
+    <section id="notes" class="notes" aria-labelledby="notes-title">
       <h2 id="notes-title">최근 공부·실험 기록</h2>
       <div class="feed">
-        {% for post in recent %}{% include "article-row.njk" %}{% endfor %}
+        {% for post in notes %}{% include "article-row.njk" %}{% endfor %}
       </div>
     </section>
   {% endif %}
   <section id="journal-writing" class="archive-entry" aria-labelledby="history-title">
-    <h2 id="history-title"><a href="/archive/">이전 기록 <span aria-hidden="true">→</span></a></h2>
-    <p>KBO Mate 개발기와 웹 개발, 컴퓨터 과학, 알고리즘을 공부하며 쓴 글 {{ collections.articles | archivePosts | length }}편</p>
+    <h2 id="history-title"><a href="/archive/">이전 기록 {{ archive | length }}편 <span aria-hidden="true">→</span></a></h2>
+    <nav class="archive-topics" aria-label="이전 기록 주제">
+      {% for category in archive | categories %}<a href="/archive/?category={{ category | urlencode }}">{{ category | escape }}</a>{% endfor %}
+    </nav>
   </section>
 </div>

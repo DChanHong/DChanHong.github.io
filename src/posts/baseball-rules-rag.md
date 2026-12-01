@@ -1,4 +1,5 @@
 ---
+project: KBO Mate
 title: "[AI Agent] 야구 지식 RAG: 공식 규칙 PDF를 질문으로 검증하기"
 description: "KBO 공식 야구규칙과 리그 규정을 RAG 데이터로 구축하고, 실제 질문 기반 검색 평가를 통해 실패 원인을 분석했습니다. embedding_text 개선만으로 Top-1 검색 품질을 높인 과정을 정리합니다."
 date: "2026-09-02T05:15:18.079Z"

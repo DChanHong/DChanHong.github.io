@@ -1,6 +1,6 @@
 # 성찬홍의 개발 기록
 
-성찬홍의 개인 기술 블로그입니다. 홈에서 최신 글, 주제별 목록과 검색을 제공합니다. Eleventy로 정적 HTML을 생성하며 DB를 사용하지 않습니다.
+성찬홍의 개인 기술 블로그입니다. 홈에는 새 프로젝트의 설계와 공부·실험 기록이 쌓입니다. 기존 공개 글은 /archive/에서 검색하거나 주제별로 찾아볼 수 있습니다. Eleventy로 정적 HTML을 생성하며 DB를 사용하지 않습니다.
 
 ## 로컬 실행
 
@@ -22,11 +22,13 @@ http://localhost:8088 에서 확인합니다. 개발 모드에서는 `draft: tru
 title: "글 제목"
 description: "글을 소개하는 한두 문장"
 date: 2026-11-24
-category: "AI Agent"
+category: "설계 노트"
 keywords: ["AI Agent"]
 draft: true
 ---
 ```
+
+홈 상단에는 첫 설계 글 한 편에만 `startHere: true`를 지정합니다. 이후 작성한 글은 최근 기록에 날짜순으로 표시되며 첫 글을 중복 노출하지 않습니다. 질문, 개념 정리, 실험 및 결과에 맞춰 category를 붙이세요. 이전 기록에만 넣을 글에는 `archived: true`를 지정합니다. 기존에 이전한 글은 원문 ID로 자동 분류됩니다.
 
 본문은 위 정보 아래에 작성합니다. `category`는 주제 필터에 사용합니다. `thumbnail`은 선택 사항이며 작은 목록용 이미지가 있다면 `preview`에 지정합니다. 글 주소는 `/posts/파일명/`입니다. 공개할 때만 `draft: false`로 변경하세요. 원문 이전 시 작성일을 보존하고, 필요하면 `updated`와 `originalUrl`을 추가합니다. 이미지는 `src/assets/images/`에 넣고 `/assets/images/파일명.png`로 참조합니다.
 

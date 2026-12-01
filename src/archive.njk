@@ -1,0 +1,29 @@
+---
+layout: base.njk
+title: 이전 기록
+description: KBO Mate와 웹 개발, 컴퓨터 과학, 알고리즘을 공부하며 쓴 글을 모았습니다.
+permalink: /archive/
+---
+{% set posts = collections.articles | archivePosts %}
+<div class="wrap archive-page">
+  <section id="journal-writing" class="archive" aria-labelledby="archive-title">
+    <div class="archive-heading">
+      <h1 id="archive-title">이전 기록 <span>{{ posts | length }}</span></h1>
+      <label class="search" hidden><span aria-hidden="true">⌕</span><input type="search" placeholder="글 검색" aria-label="제목, 요약, 태그로 글 검색"></label>
+    </div>
+    <div class="filters" aria-label="주제 선택" hidden>
+      <button type="button" data-filter="" aria-pressed="true">전체</button>
+      {% for category in posts | categories %}
+        <button type="button" data-filter="{{ category | escape }}" aria-pressed="false">{{ category | escape }}</button>
+      {% endfor %}
+    </div>
+    <div class="feed">
+      {% for post in posts %}
+        {% include "article-row.njk" %}
+      {% endfor %}
+    </div>
+    <p id="empty" hidden>검색 조건에 맞는 글이 없습니다.</p>
+    <nav class="pagination" aria-label="글 목록 페이지"></nav>
+    <p class="sr-only" role="status" id="results"></p>
+  </section>
+</div>

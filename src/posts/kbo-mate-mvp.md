@@ -1,4 +1,5 @@
 ---
+project: KBO Mate
 title: "[AI Agent] KBO 메이트 Agent 서비스/MVP 명세 정리"
 description: "KBO 도우미 Agent를 실제 서비스 수준으로 구현하기 위해 서비스 정의부터 MVP 범위, Tool·RAG 설계, Agent 구조와 단계별 확장 방향까지 정리한 프로젝트 기획 기록입니다."
 date: "2026-08-27T14:24:34.492Z"

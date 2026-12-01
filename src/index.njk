@@ -1,49 +1,29 @@
 ---
 layout: base.njk
 ---
-<div class="wrap home">
-  {% set latest = collections.articles | first %}
-  {% if latest %}
-    <section aria-labelledby="latest-title">
-      <a class="feature" href="{{ latest.url }}">
-        {% if latest.data.thumbnail %}
-          <div class="feature-art"><img src="{{ latest.data.preview or latest.data.thumbnail }}" alt="" fetchpriority="high"></div>
-        {% endif %}
-        <div class="feature-copy">
-          <span class="eyebrow">최신 글 <span aria-hidden="true">↗</span></span>
-          <h1 id="latest-title">{{ latest.data.title | displayTitle | escape }}</h1>
-          <p class="summary">{{ latest.data.description | escape }}</p>
-          <span class="byline">성찬홍 <span>·</span> <time datetime="{{ latest.date | isoDate }}">{{ latest.date | dateLabel }}</time></span>
-        </div>
-      </a>
+{% set notes = collections.articles | currentPosts %}
+<div id="notes" class="wrap home">
+  {% for post in notes %}
+    {% if post.data.startHere %}
+      <section class="project-intro" aria-labelledby="project-title">
+        <p class="eyebrow">새 프로젝트 · 첫 설계 질문</p>
+        <h1 id="project-title">{{ post.data.title | escape }}</h1>
+        <p class="project-lead">{{ post.data.description | escape }}</p>
+        <a class="start-link" href="{{ post.url }}">설계 노트 읽기 <span aria-hidden="true">→</span></a>
+      </section>
+    {% endif %}
+  {% endfor %}
+  {% set recent = notes | followupNotes %}
+  {% if recent | length %}
+    <section class="notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">최근 공부·실험 기록</h2>
+      <div class="feed">
+        {% for post in recent %}{% include "article-row.njk" %}{% endfor %}
+      </div>
     </section>
   {% endif %}
-  <section id="journal-writing" class="archive" aria-labelledby="archive-title">
-    <div class="archive-heading">
-      <h2 id="archive-title">전체 글 <span>{{ collections.articles | length }}</span></h2>
-      <label class="search" hidden><span aria-hidden="true">⌕</span><input type="search" placeholder="글 검색" aria-label="제목, 요약, 태그로 글 검색"></label>
-    </div>
-    <div class="filters" aria-label="주제 선택" hidden>
-      <button type="button" data-filter="" aria-pressed="true">전체</button>
-      {% for category in collections.articles | categories %}
-        <button type="button" data-filter="{{ category | escape }}" aria-pressed="false">{{ category | escape }}</button>
-      {% endfor %}
-    </div>
-    <div class="feed">
-      {% for post in collections.articles %}
-        <a class="article" href="{{ post.url }}" data-category="{{ post.data.category | escape }}" data-tags="{{ (post.data.keywords or []) | dump | escape }}">
-          <div class="article-copy">
-            <span class="topic">{{ post.data.category | escape }}</span>
-            <h3>{{ post.data.title | displayTitle | escape }}</h3>
-            {% if post.data.description %}<p class="summary">{{ post.data.description | escape }}</p>{% endif %}
-            <time datetime="{{ post.date | isoDate }}">{{ post.date | dateLabel }}</time>
-          </div>
-          {% if post.data.thumbnail %}<img loading="lazy" decoding="async" alt="" src="{{ post.data.preview or post.data.thumbnail }}">{% endif %}
-        </a>
-      {% endfor %}
-    </div>
-    <p id="empty" hidden>검색 조건에 맞는 글이 없습니다.</p>
-    <nav class="pagination" aria-label="글 목록 페이지"></nav>
-    <p class="sr-only" role="status" id="results"></p>
+  <section id="journal-writing" class="archive-entry" aria-labelledby="history-title">
+    <h2 id="history-title"><a href="/archive/">이전 기록 <span aria-hidden="true">→</span></a></h2>
+    <p>KBO Mate 개발기와 웹 개발, 컴퓨터 과학, 알고리즘을 공부하며 쓴 글 {{ collections.articles | archivePosts | length }}편</p>
   </section>
 </div>

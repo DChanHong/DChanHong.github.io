@@ -14,6 +14,14 @@ toggle.addEventListener('click', () => {
   updateThemeLabel();
 });
 
+// Old portfolio links carry the archive filters on the blog root.
+if (location.pathname === '/') {
+  const params = new URLSearchParams(location.search);
+  if (['page', 'category', 'tag', 'search'].some(key => params.has(key)) || location.hash === '#journal-writing') {
+    location.replace('/archive/' + location.search + location.hash);
+  }
+}
+
 const archive = document.querySelector('.archive');
 if (archive) setupArchive(archive);
 

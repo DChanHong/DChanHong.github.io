@@ -1,4 +1,5 @@
 ---
+project: KBO Mate
 title: "[AI Agent] LangGraph 도입: Tool보다 먼저 정리해야 했던 Context"
 description: "KBO Mate에서 이용자가 방금 조회한 경기의 시작 시간을 다시 물으면, 어떤 경기를 뜻하는지 알아야 했습니다. LangGraph가 경기 한 건의 조회 결과를 selected_game에 저장하고 다음 질문에서 꺼내 쓰도록 한 과정을 정리했습니다."
 showSummary: true

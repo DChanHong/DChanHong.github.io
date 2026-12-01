@@ -29,6 +29,7 @@
   <a class="skip" href="#main-content">본문 바로가기</a>
   <header class="masthead"><div class="wrap masthead-inner">
     <a class="brand" href="/">성찬홍의 개발 기록</a>
+    <a class="archive-nav" href="/archive/"{% if page.url == "/archive/" %} aria-current="page"{% endif %}>이전 기록</a>
     <button type="button" class="mode" aria-label="다크 모드로 전환" aria-pressed="false"><span aria-hidden="true">◐</span></button>
   </div></header>
   <main id="main-content">{{ content | safe }}</main>

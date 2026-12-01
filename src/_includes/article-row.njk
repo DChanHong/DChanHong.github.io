@@ -1,0 +1,9 @@
+<a class="article" href="{{ post.url }}" data-category="{{ post.data.category | escape }}" data-tags="{{ (post.data.keywords or []) | dump | escape }}">
+  <div class="article-copy">
+    <span class="topic">{{ post.data.category | escape }}</span>
+    <h3>{{ post.data.title | displayTitle | escape }}</h3>
+    {% if post.data.description %}<p class="summary">{{ post.data.description | escape }}</p>{% endif %}
+    <time datetime="{{ post.date | isoDate }}">{{ post.date | dateLabel }}</time>
+  </div>
+  {% if post.data.thumbnail %}<img loading="lazy" decoding="async" alt="" src="{{ post.data.preview or post.data.thumbnail }}">{% endif %}
+</a>

@@ -3,6 +3,7 @@ const isPublicBuild = process.env.ELEVENTY_ENV !== 'development';
 export default {
   layout: 'post.njk',
   eleventyComputed: {
+    isArchived: data => data.archived ?? Boolean(data.originalPostId),
     permalink: data => data.draft && isPublicBuild ? false : `/posts/${data.page.fileSlug}/`,
     eleventyExcludeFromCollections: data => Boolean(data.draft && isPublicBuild),
     articleSchema({ site, page, title, description, updated, thumbnail }) {

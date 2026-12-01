@@ -9,6 +9,9 @@ export default function (config) {
   config.addFilter('isoDate', value => new Date(value).toISOString());
   config.addFilter('displayTitle', title => title.replace(/^\[AI (Agent|에이전트)\]\s*/i, ''));
   config.addFilter('categories', posts => [...new Set(posts.map(post => post.data.category))]);
+  config.addFilter('followupNotes', notes => notes.filter(note => !note.data.startHere));
+  config.addFilter('archivePosts', posts => posts.filter(post => post.data.isArchived));
+  config.addFilter('currentPosts', posts => posts.filter(post => !post.data.isArchived));
   config.addCollection('articles', api => api.getFilteredByGlob('src/posts/*.md')
     .filter(post => !post.data.draft || process.env.ELEVENTY_ENV === 'development')
     .sort((a, b) => b.date - a.date));

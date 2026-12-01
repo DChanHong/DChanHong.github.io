@@ -1,4 +1,5 @@
 ---
+project: KBO Mate
 title: "[AI 에이전트] 6주차 실습 - KBO 직관 플래너 Agent 설계하기"
 description: "KBO 직관 초심자를 위해 경기·날씨·좌석·교통·티켓 정보를 상황별로 조합하는 Agent를 기획하고, ReAct와 Plan-and-Execute 패턴 및 Tool 명세를 설계했습니다."
 date: "2026-08-04T06:41:25.703Z"

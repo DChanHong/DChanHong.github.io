@@ -1,21 +1,35 @@
 ---
 layout: base.njk
 ---
+{% set indexUrl = "/archive/" if isArchived else "/#notes" %}
+{% set indexName = "이전 기록" if isArchived else "공부·실험 기록" %}
 <article class="reader">
   <header class="post-heading">
-    <a class="back" href="/#journal-writing">← 전체 글</a>
-    <p class="eyebrow">{{ category | escape }}</p>
+    <a class="back" href="{{ indexUrl }}">← {{ indexName }}</a>
+    <p class="eyebrow">{{ category | escape }}{% if project == "KBO Mate" %} · KBO Mate 개발 당시 기록{% endif %}</p>
     <h1>{{ title | displayTitle | escape }}</h1>
     {% if showSummary %}<p class="post-summary">{{ description | escape }}</p>{% endif %}
     <p class="byline"><a href="{{ site.authorUrl }}" rel="author">{{ site.author | escape }}</a> <span>·</span> <time datetime="{{ page.date | isoDate }}">{{ page.date | dateLabel }}</time>
       {% if updated and (updated | dateLabel) != (page.date | dateLabel) %}<span>·</span> 수정 {{ updated | dateLabel }}{% endif %}
     </p>
   </header>
+  {% if project == "KBO Mate" %}<aside class="history-note">KBO Mate는 현재 운영하지 않습니다. 아래 내용은 프로젝트를 개발할 당시의 기록입니다.</aside>{% endif %}
   {% if draft %}<aside>작성안 미리보기</aside>{% endif %}
   <div class="prose">{{ content | safe }}</div>
+  {% if not isArchived %}
+    {% set notes = collections.articles | currentPosts %}
+    {% set newer = notes | getPreviousCollectionItem(page) %}
+    {% set older = notes | getNextCollectionItem(page) %}
+    {% if older or newer %}
+      <nav class="adjacent-notes" aria-label="이어 읽기">
+        {% if older %}<a href="{{ older.url }}">이전 글 · {{ older.data.title | escape }}</a>{% endif %}
+        {% if newer %}<a href="{{ newer.url }}">다음 글 · {{ newer.data.title | escape }}</a>{% endif %}
+      </nav>
+    {% endif %}
+  {% endif %}
   <div class="post-end">
     {% if keywords | length %}<p class="tags">{% for keyword in keywords %}<span>#{{ keyword | escape }}</span>{% endfor %}</p>{% endif %}
-    <a href="/#journal-writing">← 전체 글</a>
+    <a href="{{ indexUrl }}">← {{ indexName }}</a>
     {% if originalUrl %}<a href="{{ originalUrl | escape }}">Velog 원문 ↗</a>{% endif %}
   </div>
 </article>

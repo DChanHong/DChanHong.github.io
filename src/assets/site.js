@@ -1,22 +1,77 @@
 const toggle = document.querySelector('.mode');
+
 function updateThemeLabel() {
   const dark = document.documentElement.dataset.theme === 'dark';
-  toggle?.setAttribute('aria-label', dark ? '라이트 모드로 전환' : '다크 모드로 전환');
-  toggle?.setAttribute('aria-pressed', String(dark));
+  toggle.setAttribute('aria-label', dark ? '라이트 모드로 전환' : '다크 모드로 전환');
+  toggle.setAttribute('aria-pressed', String(dark));
 }
+
 updateThemeLabel();
-toggle?.addEventListener('click', () => {
+toggle.addEventListener('click', () => {
   const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = theme;
   try { localStorage.setItem('hong-theme', theme); } catch {}
   updateThemeLabel();
 });
-const filters = document.querySelectorAll('[data-filter]');
-const articles = [...document.querySelectorAll('[data-topic]')];
-filters.forEach(button => button.addEventListener('click', () => {
-  const category = button.dataset.filter;
-  filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-  articles.forEach(article => { article.hidden = category !== 'all' && article.dataset.topic !== category; });
-  const empty = document.querySelector('#empty-posts');
-  if (empty) empty.hidden = articles.some(article => !article.hidden);
-}));
+
+const archive = document.querySelector('.archive');
+if (archive) setupArchive(archive);
+
+function setupArchive(section) {
+  const input = section.querySelector('input');
+  const filters = [...section.querySelectorAll('[data-filter]')];
+  const articles = [...section.querySelectorAll('.article')];
+  const pagination = section.querySelector('.pagination');
+  const pageSize = 9;
+  section.querySelector('.search').hidden = false;
+  section.querySelector('.filters').hidden = false;
+
+  function updateQuery(key, value, replace = false) {
+    const url = new URL(location.href);
+    if (value) url.searchParams.set(key, value);
+    else url.searchParams.delete(key);
+    url.searchParams.delete('page');
+    if (key === 'category') url.searchParams.delete('tag');
+    history[replace ? 'replaceState' : 'pushState'](null, '', url);
+    render();
+  }
+
+  function render() {
+    const params = new URLSearchParams(location.search);
+    const category = params.get('category') || '';
+    const tag = params.get('tag') || '';
+    const search = params.get('search') || '';
+    input.value = search;
+    const matches = articles.filter(article => {
+      const tags = JSON.parse(article.dataset.tags || '[]');
+      return (!category || category === article.dataset.category || tags.includes(category)) &&
+        (!tag || tags.includes(tag)) &&
+        (article.textContent + ' ' + tags.join(' ')).toLocaleLowerCase().includes(search.trim().toLocaleLowerCase());
+    });
+    const pages = Math.ceil(matches.length / pageSize);
+    const page = Math.min(Math.max(1, Number.parseInt(params.get('page'), 10) || 1), pages || 1);
+    const visible = new Set(matches.slice((page - 1) * pageSize, page * pageSize));
+    articles.forEach(article => { article.hidden = !visible.has(article); });
+    filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === category && !tag)));
+    section.querySelector('#empty').hidden = matches.length > 0;
+    section.querySelector('#results').textContent = matches.length + '편' + (pages ? ', ' + page + '페이지' : '');
+    pagination.replaceChildren();
+    if (pages < 2) return;
+    for (let n = 1; n <= pages; n++) {
+      const link = document.createElement('a');
+      const url = new URL(location.href);
+      url.searchParams.set('page', String(n));
+      url.hash = 'journal-writing';
+      link.href = url.toString();
+      link.textContent = String(n);
+      link.setAttribute('aria-label', n + '페이지');
+      if (n === page) link.setAttribute('aria-current', 'page');
+      pagination.append(link);
+    }
+  }
+
+  filters.forEach(button => button.addEventListener('click', () => updateQuery('category', button.dataset.filter)));
+  input.addEventListener('input', () => updateQuery('search', input.value, true));
+  window.addEventListener('popstate', render);
+  render();
+}

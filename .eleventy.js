@@ -1,7 +1,17 @@
 export default function (config) {
+  const dateFormat = new Intl.DateTimeFormat('ko-KR', {
+    year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Seoul'
+  });
   config.addPassthroughCopy('src/assets');
-  config.addFilter('dateLabel', value => new Intl.DateTimeFormat('ko-KR', {year:'numeric',month:'2-digit',day:'2-digit',timeZone:'Asia/Seoul'}).format(new Date(value)));
+  config.addFilter('dateLabel', value => dateFormat.format(new Date(value)));
   config.addFilter('isoDate', value => new Date(value).toISOString());
-  config.addCollection('articles', api => api.getFilteredByGlob('src/posts/*.md').filter(p => !p.data.draft || process.env.ELEVENTY_ENV === 'development').sort((a,b) => b.date-a.date));
-  return {dir:{input:'src',includes:'_includes',data:'_data',output:'_site'},markdownTemplateEngine:false,htmlTemplateEngine:'njk'};
+  config.addFilter('displayTitle', title => title.replace(/^\[AI (Agent|에이전트)\]\s*/i, ''));
+  config.addFilter('categories', posts => [...new Set(posts.map(post => post.data.category))]);
+  config.addCollection('articles', api => api.getFilteredByGlob('src/posts/*.md')
+    .filter(post => !post.data.draft || process.env.ELEVENTY_ENV === 'development')
+    .sort((a, b) => b.date - a.date));
+  return {
+    dir: { input: 'src', includes: '_includes', data: '_data', output: '_site' },
+    markdownTemplateEngine: false, htmlTemplateEngine: 'njk'
+  };
 }

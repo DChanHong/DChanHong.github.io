@@ -1,6 +1,6 @@
 # 성찬홍의 개발 기록
 
-포트폴리오와 같은 흑백 톤, 큰 제목, 연회색 프로젝트 카드로 구성한 Markdown 블로그입니다. Eleventy로 정적 HTML을 생성하며 DB를 사용하지 않습니다.
+성찬홍의 개인 기술 블로그입니다. 홈에서 최신 글, 주제별 목록과 검색을 제공합니다. Eleventy로 정적 HTML을 생성하며 DB를 사용하지 않습니다.
 
 ## 로컬 실행
 
@@ -23,12 +23,12 @@ title: "글 제목"
 description: "글을 소개하는 한두 문장"
 date: 2026-11-24
 category: "AI Agent"
-topic: agent
+keywords: ["AI Agent"]
 draft: true
 ---
 ```
 
-본문은 위 정보 아래에 작성합니다. 분류 `topic`은 `agent`, `backend`, `ops`를 사용합니다. 글 주소는 `/posts/파일명/`입니다. 공개할 때만 `draft: false`로 변경하세요. 원문 이전 시 작성일을 보존하고, 필요하면 `updated`와 `originalUrl`을 추가합니다. 이미지는 `src/assets/images/`에 넣고 `/assets/images/파일명.png`로 참조합니다.
+본문은 위 정보 아래에 작성합니다. `category`는 주제 필터에 사용합니다. `thumbnail`은 선택 사항이며 작은 목록용 이미지가 있다면 `preview`에 지정합니다. 글 주소는 `/posts/파일명/`입니다. 공개할 때만 `draft: false`로 변경하세요. 원문 이전 시 작성일을 보존하고, 필요하면 `updated`와 `originalUrl`을 추가합니다. 이미지는 `src/assets/images/`에 넣고 `/assets/images/파일명.png`로 참조합니다.
 
 ## 확인·빌드
 
@@ -38,16 +38,14 @@ npm run check
 
 `_site/`에 공개 파일을 생성합니다. 작성안은 페이지·글 목록·사이트맵에서 제외합니다. `_site`는 매 빌드 전에 지워 오래된 작성안이 남지 않도록 합니다.
 
-## 현재 단계
+## 글 이전 기록
 
-- 메인, 글 상세, 분류 필터, 라이트/다크 모드, 404 구현
-- KBO Mate LangGraph/Context 글 1개 시험 이전 완료. 본문·작성일·수정일 보존, 이미지 1개 로컬 보관
-- 이전 기록: `docs/migrations/langgraph-context.json`
-- 아직 이전하지 않은 이전 글 링크는 Velog 원문 유지
-- 상세 화면 확인용 `writing-guide.md`는 미발행 샘플
-- `main`에 푸시하면 GitHub Actions가 검증 후 `_site/`만 Pages에 배포
-- 공개 주소: https://dchanhong.github.io/
-- 이후 작업: 나머지 Velog 글 순차 이전 및 필요 시 사용자 도메인 연결
+2026-12-01 포트폴리오의 공개 글 주소 103개를 원문 101편에 연결했습니다. 두 글은 각각 기존 주소가 두 개입니다. 원문 Markdown의 작성일·수정일, 태그, 원문 주소를 보관했습니다.
+
+- `docs/migrations/writing.json`에 글별 이전 주소, 원문·변환 본문 해시, 이미지 주소와 해시가 있습니다.
+- `docs/migrations/velog-selection/`에 전체 이전 뒤 보완·통합할 글의 검토 기록이 있습니다.
+- 「OSI 7계층」은 원문에 임시 blob 주소만 남은 업로드 표시 1개를 제외했습니다.
+- 「LLM Training & Fine tuning」은 표 안에서 보이지 않던 원문 이미지를 표 아래로 옮겼습니다.
 
 ## 주요 파일
 

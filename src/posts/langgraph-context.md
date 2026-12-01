@@ -2,18 +2,18 @@
 title: "[AI Agent] LangGraph 도입: Tool보다 먼저 정리해야 했던 Context"
 description: "직접 만든 Tool 기반 Agent에서 후속 질문 context 문제를 해결하기 위해 LangGraph를 작게 도입했습니다. selected_game 중심의 Compact Context 설계와 저장·복원, SSE 계약을 유지한 적용 과정을 정리합니다."
 date: "2026-09-02T07:13:42.272Z"
-updated: "2026-11-20T19:02:38.004Z"
+updated: "2026-11-30T21:54:21.202Z"
 category: "AI Agent"
-topic: "agent"
-draft: false
+keywords: ["AI Agent"]
 originalUrl: "https://velog.io/@hongchee/AI-Agent-LangGraph-%EB%8F%84%EC%9E%85-Tool%EB%B3%B4%EB%8B%A4-%EB%A8%BC%EC%A0%80-%EC%A0%95%EB%A6%AC%ED%95%B4%EC%95%BC-%ED%96%88%EB%8D%98-Context"
 originalPostId: "3584667c-811e-492e-99af-5b6f5a8ddd6a"
-keywords: ["AI Agent"]
+thumbnail: "/assets/images/langgraph-context/context-storage.png"
+preview: "/assets/images/langgraph-context/context-storage.preview.webp"
 ---
 
 > ## 개요
 
-[이전글: RAG 답변검증](https://velog.io/@hongchee/AI-Agent-%EC%95%BC%EA%B5%AC-%EC%A7%80%EC%8B%9D-RAG-%EA%B3%B5%EC%8B%9D-%EA%B7%9C%EC%B9%99-PDF%EB%A5%BC-%EC%A7%88%EB%AC%B8%EC%9C%BC%EB%A1%9C-%EA%B2%80%EC%A6%9D%ED%95%98%EA%B8%B0)
+[이전글: RAG 답변검증](/posts/baseball-rules-rag/)
 
 KBO Mate는 처음부터 LangGraph로 만든 Agent가 아니었습니다.
 

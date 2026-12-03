@@ -29,7 +29,7 @@ draft: true
 ---
 ```
 
-보드에 표시할 글에는 `track`을 지정합니다. 가능한 값은 `agent`, `backend`, `operations`, `certifications`입니다. 각 카드의 학습 질문은 `src/_data/tracks.json`에서 수정합니다. 홈 하단에는 최근 글 세 편이 보입니다. 원문 ID가 있는 이전 글도 분야를 지정하면 현재 기록으로 표시됩니다. `archived: true`는 분야 설정보다 우선합니다.
+보드에 표시할 글에는 `track`을 지정합니다. 가능한 값은 `agent`, `backend`, `operations`, `certifications`입니다. 각 카드의 분야명과 설명은 `src/_data/tracks.json`에서 수정합니다. 홈 하단에는 최근 글 세 편이 보입니다. 원문 ID가 있는 이전 글도 분야를 지정하면 현재 기록으로 표시됩니다. `archived: true`는 분야 설정보다 우선합니다.
 
 본문은 위 정보 아래에 작성합니다. `category`는 주제 필터에 사용합니다. `thumbnail`은 선택 사항이며 작은 목록용 이미지가 있다면 `preview`에 지정합니다. 글 주소는 `/posts/파일명/`입니다. 공개할 때만 `draft: false`로 변경하세요. 원문 이전 시 작성일을 보존하고, 필요하면 `updated`와 `originalUrl`을 추가합니다. 이미지는 `src/assets/images/`에 넣고 `/assets/images/파일명.png`로 참조합니다.
 

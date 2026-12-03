@@ -34,7 +34,7 @@ h1, h2, h3 { word-break: keep-all; overflow-wrap: anywhere; }
 .track-card h2 { font-size: 21px; letter-spacing: -.045em; }
 .track-card p { margin: 8px 0 12px; color: var(--muted); word-break: keep-all; }
 .track-card summary { cursor: pointer; color: var(--accent); font-weight: 650; font-size: 15px; width: fit-content; }
-.track-card details p, .track-card li { font-size: 15px; }
+.track-card li { font-size: 15px; }
 .track-posts { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; }
 .track-posts ul { padding-left: 20px; margin-bottom: 0; }
 .track-posts li + li { margin-top: 6px; }

@@ -13,11 +13,6 @@ layout: base.njk
       <section class="track-card" id="track-{{ track.id }}" aria-labelledby="heading-{{ track.id }}">
         <h2 id="heading-{{ track.id }}">{{ track.name }}</h2>
         <p>{{ track.topics }}</p>
-        <details>
-          <summary>학습 질문 보기</summary>
-          <p>{{ track.question }}</p>
-          <p class="track-output">남겨 볼 결과물 · {{ track.output }}</p>
-        </details>
         {% if entries | length %}
           <details class="track-posts">
             <summary>공부 기록 {{ entries | length }}편</summary>

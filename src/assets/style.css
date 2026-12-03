@@ -27,9 +27,19 @@ h1, h2, h3 { word-break: keep-all; overflow-wrap: anywhere; }
 .mode { border: 0; border-radius: 50%; background: var(--subtle); width: 42px; height: 42px; font-size: 24px; line-height: 1; }
 .archive-nav { margin-left: auto; margin-right: 20px; color: var(--muted); font-size: 15px; }
 .archive-nav:hover, .archive-entry a:hover { color: var(--accent); }
-.journal-intro { padding: clamp(38px, 6vw, 76px) 0; }
+.journal-intro { padding: clamp(26px, 4vw, 46px) 0 22px; }
 .journal-intro h1 { font-size: clamp(35px, 4.2vw, 55px); line-height: 1.25; letter-spacing: -.06em; }
 .journal-intro p { max-width: 610px; margin-top: 14px; color: var(--muted); font-size: 18px; word-break: keep-all; }
+.track-board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 36px; }
+.track-card { background: var(--subtle); border-radius: 16px; padding: 22px 24px; }
+.track-card h2 { font-size: 21px; letter-spacing: -.045em; }
+.track-card p { margin: 8px 0 12px; color: var(--muted); word-break: keep-all; }
+.track-card summary { cursor: pointer; color: var(--accent); font-weight: 650; font-size: 15px; width: fit-content; }
+.track-card details p, .track-card li { font-size: 15px; }
+.track-posts { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; }
+.track-posts ul { padding-left: 20px; margin-bottom: 0; }
+.track-posts li + li { margin-top: 6px; }
+.track-posts a:hover { text-decoration: underline; }
 .archive-topics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .archive-topics a { padding: 6px 13px; border-radius: 16px; background: var(--subtle); font-size: 14px; }
 .notes h2, .archive-entry h2, .archive-heading h1 { font-size: clamp(24px, 3vw, 32px); letter-spacing: -.05em; }
@@ -87,6 +97,8 @@ h1, h2, h3 { word-break: keep-all; overflow-wrap: anywhere; }
   .wrap { width: calc(100% - 40px); }
   .archive-nav { margin-right: 12px; }
   .masthead-inner { height: 60px; }
+  .track-board { grid-template-columns: 1fr; }
+  .track-card { padding: 18px; }
   .byline { margin-top: 12px; }
   .filters { flex-wrap: nowrap; overflow-x: auto; padding: 3px 0 7px; }
   .filters button { white-space: nowrap; padding: 7px 13px; }

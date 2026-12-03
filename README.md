@@ -1,6 +1,6 @@
 # 성찬홍의 개발 기록
 
-성찬홍의 개인 기술 블로그입니다. 홈에는 새 프로젝트의 설계와 공부·실험 기록이 쌓입니다. 기존 공개 글은 /archive/에서 검색하거나 주제별로 찾아볼 수 있습니다. Eleventy로 정적 HTML을 생성하며 DB를 사용하지 않습니다.
+성찬홍의 개인 기술 블로그입니다. 홈에서는 네 분야의 역량 보드와 최근 공부 기록을 볼 수 있습니다. KBO Mate 개발기를 포함한 이전 기록은 /archive/에서 탐색합니다. Eleventy로 정적 HTML을 생성하며 DB를 사용하지 않습니다.
 
 ## 로컬 실행
 
@@ -23,12 +23,13 @@ title: "글 제목"
 description: "글을 소개하는 한두 문장"
 date: 2026-11-24
 category: "설계 노트"
+track: agent
 keywords: ["AI Agent"]
 draft: true
 ---
 ```
 
-홈에는 블로그 소개와 최근 공부·실험 기록을 표시합니다. 새 글은 발행일 순으로 목록에 추가됩니다. 질문, 개념 정리, 실험 및 결과에 맞춰 category를 붙이세요. 이전 기록에만 넣을 글에는 `archived: true`를 지정합니다. 기존에 이전한 글은 원문 ID로 자동 분류됩니다.
+보드에 표시할 글에는 `track`을 지정합니다. 가능한 값은 `agent`, `backend`, `operations`, `certifications`입니다. 각 카드의 학습 질문은 `src/_data/tracks.json`에서 수정합니다. 홈 하단에는 최근 글 세 편이 보입니다. 원문 ID가 있는 이전 글도 분야를 지정하면 현재 기록으로 표시됩니다. `archived: true`는 분야 설정보다 우선합니다.
 
 본문은 위 정보 아래에 작성합니다. `category`는 주제 필터에 사용합니다. `thumbnail`은 선택 사항이며 작은 목록용 이미지가 있다면 `preview`에 지정합니다. 글 주소는 `/posts/파일명/`입니다. 공개할 때만 `draft: false`로 변경하세요. 원문 이전 시 작성일을 보존하고, 필요하면 `updated`와 `originalUrl`을 추가합니다. 이미지는 `src/assets/images/`에 넣고 `/assets/images/파일명.png`로 참조합니다.
 

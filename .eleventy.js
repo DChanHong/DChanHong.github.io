@@ -11,6 +11,7 @@ export default function (config) {
   config.addFilter('categories', posts => [...new Set(posts.map(post => post.data.category))]);
   config.addFilter('archivePosts', posts => posts.filter(post => post.data.isArchived));
   config.addFilter('currentPosts', posts => posts.filter(post => !post.data.isArchived));
+  config.addFilter('inTrack', (posts, id) => posts.filter(post => post.data.track === id));
   config.addCollection('articles', api => api.getFilteredByGlob('src/posts/*.md')
     .filter(post => !post.data.draft || process.env.ELEVENTY_ENV === 'development')
     .sort((a, b) => b.date - a.date));

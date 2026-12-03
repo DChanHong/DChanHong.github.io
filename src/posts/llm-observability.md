@@ -1,4 +1,5 @@
 ---
+track: operations
 title: "[AI 에이전트] 8주차 이론 - LLM Observability Design Pattern 이해하기"
 description: "이번 시간에는 AI가 답변을 생성하는 과정에서 어떤 작업이 수행되었는지, 그리고 답변에 문제가 발생했을 경우 어느 단계에서 어떤 오류가 발생했는지 추적하고 분석하는 방법을 알아보겠습니다."
 date: "2026-08-16T08:38:03.502Z"

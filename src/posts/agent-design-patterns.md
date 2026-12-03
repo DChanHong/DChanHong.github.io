@@ -1,4 +1,5 @@
 ---
+track: agent
 title: "[AI 에이전트] 7주차 이론 - Tool부터 Multi-Agent까지: Agentic AI Design Pattern 이해하기"
 description: "Agentic AI 시스템을 구축할 때 가장 중요한 점은 \"무조건 Multi-Agent나 complex pattern을 도입하는 것이 정답은 아니다’며 목적에 맞게 정의를 하고 구성에 맞게 설계를 해주는 것이 중요합니다."
 date: "2026-08-16T06:04:02.913Z"

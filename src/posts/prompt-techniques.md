@@ -1,4 +1,5 @@
 ---
+track: agent
 title: "[AI 에이전트] 2주차 : 프롬프트 기법 4가지\n"
 description: "Zero-shot, Few-shot, CoT, Self-Consistency의 원리와 활용 사례를 정리하고, 의료급여 데이터 추출 실험을 통해 기법별 정확도와 비용을 비교한 글입니다."
 date: "2026-04-01T14:10:30.593Z"

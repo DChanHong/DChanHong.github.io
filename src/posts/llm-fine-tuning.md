@@ -1,4 +1,5 @@
 ---
+track: agent
 title: "[AI 에이전트] 11주차 - LLM Training & Fine tuning"
 description: "지금까지 다룬 RAG와 Agentic Prompting이 \"모델 바깥의 맥락(Context)을 조절하는 방식\"인 RAG와 Prompting이었다면, 이번에는 LLM을 최적화하는 방법인  Fine-Tuning에 대해서 알아볼 것입니다."
 date: "2026-08-22T16:28:26.863Z"

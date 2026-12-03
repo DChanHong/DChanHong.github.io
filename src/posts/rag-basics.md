@@ -1,4 +1,5 @@
 ---
+track: agent
 title: "[AI 에이전트] 3주차  RAG #1"
 description: "RAG(Retrieval-Augmented Generation)가 무엇인지 알아보고 ,\n어떤 구성 요소로 이루어져 있는지 LangChain 기반 RAG 파이프라인을 직접 구현해볼 것입니다."
 date: "2026-04-09T12:17:44.015Z"

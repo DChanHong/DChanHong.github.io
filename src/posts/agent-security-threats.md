@@ -1,4 +1,5 @@
 ---
+track: agent
 title: "[AI 에이전트] 10주차 - AI Agent Security - 데이터 오염과 Prompt Injection,Jailbreak #1"
 description: "AI Agent는 RAG, Memory, Tool Calling, 외부 API와 연결되어 실제 데이터를 조회하고 시스템의 상태를 변경할 수 있습니다."
 date: "2026-08-20T07:07:00.888Z"

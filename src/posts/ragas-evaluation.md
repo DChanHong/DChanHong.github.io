@@ -1,4 +1,5 @@
 ---
+track: agent
 title: "[AI 에이전트] 5주차 RAG 평가 실습 - Ragas 5대 메트릭으로 Basic부터 Metadata-Full까지 진단하기"
 description: "Ragas로 4가지 RAG 파이프라인(Basic/Hybrid/Rerank/Metadata-Full)을 15문항 Golden Dataset 기준으로 5개 메트릭으로 평가했습니다. \"정보 없음\" 폴백 4건 회복, q09 추나요법 Advanced 파괴, q15 cross-y"
 date: "2026-08-04T05:56:02.779Z"

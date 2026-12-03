@@ -1,4 +1,5 @@
 ---
+track: operations
 title: "[AI 에이전트] 9주차 이론 - AI Agent Cost Optimization (비용 최적화)"
 description: "이번에는 AI Agent의 비용 최적화에 대해 알아보겠습니다."
 date: "2026-08-16T10:52:36.598Z"

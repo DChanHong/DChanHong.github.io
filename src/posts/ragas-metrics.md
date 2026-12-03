@@ -1,4 +1,5 @@
 ---
+track: agent
 title: "[AI 에이전트] 5주차 RAG 평가와 Ragas 핵심 메트릭"
 description: "RAG 평가 데이터셋과 Golden Dataset의 필요성을 살펴보고, LLM-as-a-Judge와 Ragas 핵심 메트릭을 활용해 검색·생성 단계의 품질과 오류 원인을 진단하는 방법을 정리했습니다."
 date: "2026-08-04T04:26:54.837Z"

@@ -1,4 +1,5 @@
 ---
+track: agent
 title: "[AI 에이전트] 10주차 - AI Agent Security - 위협 분석 → 방어 설계 #2"
 description: "이번에는 AI agent security 첫번째 정리에서 위험에 대해서 정리를 했고, 이어서 방어 및 보안을 하기위한 방법에 대해서 정리를 해볼 것입니다."
 date: "2026-08-20T07:49:27.378Z"

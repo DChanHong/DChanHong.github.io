@@ -1,8 +1,8 @@
 ---
 layout: base.njk
 ---
-{% set indexUrl = "/archive/" if isArchived else "/#notes" %}
-{% set indexName = "이전 기록" if isArchived else "공부·실험 기록" %}
+{% set indexUrl = "/archive/" if isArchived else ("/#track-" ~ track if track else "/#notes") %}
+{% set indexName = "이전 기록" if isArchived else ("역량 보드" if track else "공부·실험 기록") %}
 <article class="reader">
   <header class="post-heading">
     <a class="back" href="{{ indexUrl }}">← {{ indexName }}</a>

@@ -27,6 +27,33 @@ h1, h2, h3 { word-break: keep-all; overflow-wrap: anywhere; }
 .mode { border: 0; border-radius: 50%; background: var(--subtle); width: 42px; height: 42px; font-size: 24px; line-height: 1; }
 .archive-nav { margin-left: auto; margin-right: 20px; color: var(--muted); font-size: 15px; }
 .archive-nav:hover, .archive-entry a:hover { color: var(--accent); }
+.menu-toggle, .menu-close {
+  display: grid; place-items: center; flex: none; width: 44px; height: 44px;
+  border: 0; border-radius: 10px; background: transparent; color: var(--ink);
+}
+.menu-toggle { margin-inline: -8px 8px; }
+.menu-toggle:hover, .menu-close:hover, .menu-links a:hover { background: var(--subtle); color: var(--accent); }
+.menu-glyph { width: 19px; height: 14px; border-block: 2px solid; display: grid; align-items: center; }
+.menu-glyph::before { content: ""; border-top: 2px solid; }
+.blog-menu {
+  position: fixed; inset: 0 auto 0 0; margin: 0; width: min(320px, calc(100% - 44px));
+  max-width: none; height: 100%; height: 100dvh; max-height: none; padding: 0;
+  border: 0; border-right: 1px solid var(--line); background: var(--paper); color: var(--ink);
+}
+.blog-menu[open] { display: flex; flex-direction: column; }
+.blog-menu::backdrop { background: rgb(0 0 0 / 36%); }
+html:has(.blog-menu[open]) { overflow: hidden; }
+.menu-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 12px 24px; border-bottom: 1px solid var(--line); }
+.menu-header h2 { font-size: 20px; letter-spacing: -.045em; }
+.menu-close { font: 26px/1 sans-serif; }
+.menu-links { overflow-y: auto; overscroll-behavior: contain; padding: 12px 16px 24px; }
+.menu-links a { display: block; padding: 8px; border-radius: 8px; }
+.menu-links h3 { margin: 16px 0 4px; padding: 12px 8px 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.menu-links h3 a { padding: 0; }
+@media (max-width: 420px) {
+  .masthead-inner:has(.menu-toggle:not([hidden])) .archive-nav { display: none; }
+  .masthead-inner .mode { margin-left: auto; }
+}
 .journal-intro { padding: clamp(26px, 4vw, 46px) 0 22px; }
 .journal-intro h1 { font-size: clamp(35px, 4.2vw, 55px); line-height: 1.25; letter-spacing: -.06em; }
 .track-board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 36px; }

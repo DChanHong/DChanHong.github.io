@@ -1,0 +1,15 @@
+<dialog id="blog-menu" class="blog-menu" aria-labelledby="menu-title">
+  <div class="menu-header">
+    <h2 id="menu-title">블로그 메뉴</h2>
+    <form method="dialog"><button class="menu-close" aria-label="블로그 메뉴 닫기" autofocus>×</button></form>
+  </div>
+  <nav class="menu-links" aria-label="블로그 탐색">
+    <a href="/">홈</a>
+    <h3>요즘 공부하는 것들</h3>
+    {% for field in tracks %}<a href="/#track-{{ field.id }}">{{ field.name | escape }}</a>{% endfor %}
+    <h3><a href="/archive/">주제별 글</a></h3>
+    {% for topic in collections.articles | archivePosts | categories %}
+      <a href="/archive/?category={{ topic | urlencode }}">{{ topic | escape }}</a>
+    {% endfor %}
+  </nav>
+</dialog>

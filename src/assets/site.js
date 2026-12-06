@@ -83,3 +83,41 @@ function setupArchive(section) {
   window.addEventListener('popstate', render);
   render();
 }
+
+const menu = document.querySelector('#blog-menu');
+const menuToggle = document.querySelector('.menu-toggle');
+if (menu && typeof menu.showModal === 'function') {
+  menuToggle.hidden = false;
+  menuToggle.addEventListener('click', () => {
+    menu.showModal();
+    menuToggle.setAttribute('aria-expanded', 'true');
+  });
+  menu.addEventListener('close', () => menuToggle.setAttribute('aria-expanded', 'false'));
+  menu.addEventListener('click', event => {
+    if (event.target === menu) {
+      const rect = menu.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX >= rect.right ||
+          event.clientY < rect.top || event.clientY >= rect.bottom) menu.close();
+      return;
+    }
+    const link = event.target.closest('a');
+    if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      menu.close();
+      if (location.pathname === '/' && link.hash.startsWith('#track-')) openLinkedTrack(link.hash);
+    }
+  });
+}
+
+function openLinkedTrack(hash) {
+  if (!hash.startsWith('#track-')) return;
+  const card = document.getElementById(hash.slice(1));
+  if (!card?.classList.contains('track-card')) return;
+  const list = card.querySelector('details');
+  if (list) list.open = true;
+  card.focus({ preventScroll: true });
+}
+
+if (location.pathname === '/') {
+  openLinkedTrack(location.hash);
+  window.addEventListener('hashchange', () => openLinkedTrack(location.hash));
+}

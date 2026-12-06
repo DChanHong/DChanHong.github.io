@@ -10,7 +10,7 @@ layout: base.njk
   <section class="track-board" aria-label="분야별 역량 보드">
     {% for track in tracks %}
       {% set entries = notes | inTrack(track.id) %}
-      <section class="track-card" id="track-{{ track.id }}" aria-labelledby="heading-{{ track.id }}">
+      <section class="track-card" tabindex="-1" id="track-{{ track.id }}" aria-labelledby="heading-{{ track.id }}">
         <h2 id="heading-{{ track.id }}">{{ track.name }}</h2>
         <p>{{ track.topics }}</p>
         {% if entries | length %}

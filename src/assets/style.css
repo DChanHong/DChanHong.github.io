@@ -161,16 +161,6 @@ html:has(.blog-menu[open]) { overflow: hidden; }
 .post-end { flex-wrap: wrap; margin-top: 46px; border-top: 1px solid var(--line); padding-top: 24px; font-size: 15px; }
 .adjacent-notes { display: grid; gap: 8px; margin-top: 32px; color: var(--accent); }
 .tags { width: 100%; display: flex; gap: 10px; flex-wrap: wrap; color: var(--muted); margin-bottom: 18px; }
-@media (min-width: 721px) {
-  .track-card {
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    column-gap: 28px;
-    align-items: baseline;
-  }
-  .track-card p { margin: 0; }
-  .track-posts { grid-column: 2; }
-}
 @media (max-width: 720px) {
   .wrap { width: calc(100% - 40px); }
   .archive-nav { margin-right: 12px; }

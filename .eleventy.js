@@ -1,7 +1,19 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+
 export default function (config) {
   const dateFormat = new Intl.DateTimeFormat('ko-KR', {
     year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Seoul'
   });
+  const assetUrls = new Map();
+  config.on('eleventy.before', () => {
+    for (const path of ['/assets/style.css', '/assets/site.js']) {
+      const content = readFileSync('src' + path);
+      const version = createHash('sha256').update(content).digest('hex').slice(0, 12);
+      assetUrls.set(path, path + '?v=' + version);
+    }
+  });
+  config.addFilter('versionedAsset', path => assetUrls.get(path));
   config.addPassthroughCopy('src/assets');
   config.addPassthroughCopy('src/favicon.ico');
   config.addFilter('jsonLd', data => JSON.stringify(data).replace(/</g, '\\u003c'));

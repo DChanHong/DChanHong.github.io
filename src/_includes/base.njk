@@ -23,6 +23,7 @@
   {% if articleSchema and not draft %}<script type="application/ld+json">{{ articleSchema | jsonLd | safe }}</script>{% endif %}
   <link rel="stylesheet" href="/assets/style.css">
   <script>try { document.documentElement.dataset.theme = localStorage.getItem('hong-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch {}</script>
+  <script>try { document.documentElement.classList.toggle('sidebar-compact', localStorage.getItem('hong-sidebar') === 'compact'); } catch {}</script>
   <script src="/assets/site.js" defer></script>
 </head>
 <body>

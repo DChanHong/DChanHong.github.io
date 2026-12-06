@@ -27,12 +27,12 @@ h1, h2, h3 { word-break: keep-all; overflow-wrap: anywhere; }
 .mode { border: 0; border-radius: 50%; background: var(--subtle); width: 42px; height: 42px; font-size: 24px; line-height: 1; }
 .archive-nav { margin-left: auto; margin-right: 20px; color: var(--muted); font-size: 15px; }
 .archive-nav:hover, .archive-entry a:hover { color: var(--accent); }
-.menu-toggle, .menu-close {
+.menu-toggle, .menu-close, .desktop-toggle {
   display: grid; place-items: center; flex: none; width: 44px; height: 44px;
   border: 0; border-radius: 10px; background: transparent; color: var(--ink);
 }
 .menu-toggle { margin-inline: -8px 8px; }
-.menu-toggle:hover, .menu-close:hover, .menu-links a:hover { background: var(--subtle); color: var(--accent); }
+.desktop-toggle:hover, .menu-toggle:hover, .menu-close:hover, .menu-links a:hover { background: var(--subtle); color: var(--accent); }
 .menu-glyph { width: 19px; height: 14px; border-block: 2px solid; display: grid; align-items: center; }
 .menu-glyph::before { content: ""; border-top: 2px solid; }
 .blog-menu {
@@ -49,7 +49,43 @@ html:has(.blog-menu[open]) { overflow: hidden; }
 .menu-links { overflow-y: auto; overscroll-behavior: contain; padding: 12px 16px 24px; }
 .menu-links a { display: block; padding: 8px; border-radius: 8px; }
 .menu-links h3 { margin: 16px 0 4px; padding: 12px 8px 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
-.menu-links h3 a { padding: 0; }
+.menu-topics { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); }
+.desktop-menu, .nav-icon { display: none; }
+@media (min-width: 1200px) {
+  :root { --sidebar-width: 252px; }
+  :root.sidebar-compact { --sidebar-width: 64px; }
+  body { padding-inline-start: var(--sidebar-width); }
+  .masthead .menu-toggle { display: none; }
+  .desktop-menu {
+    position: fixed; inset: 0 auto 0 0; width: var(--sidebar-width); z-index: 1;
+    display: flex; flex-direction: column; background: var(--subtle); border-right: 1px solid var(--line);
+  }
+  .desktop-menu .menu-header { min-height: 72px; padding: 10px 12px 10px 20px; }
+  .desktop-menu .menu-links { padding: 12px 10px 24px; }
+  .desktop-menu .menu-links a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 12px; font-size: 15px; }
+  .desktop-menu .nav-label { word-break: keep-all; }
+  .desktop-menu .menu-links a:hover, .desktop-toggle:hover { background: var(--panel); }
+  .desktop-menu .topic-links a { padding-left: 42px; }
+  .desktop-menu .nav-icon { display: inline-block; width: 20px; height: 20px; flex: none; position: relative; color: var(--muted); }
+  .nav-icon::before, .nav-icon::after, .panel-glyph::after { content: ""; position: absolute; box-sizing: border-box; }
+  .icon-home::before { inset: 8px 3px 1px; border: 2px solid; border-top: 0; border-radius: 1px; }
+  .icon-home::after { width: 12px; height: 12px; left: 4px; top: 3px; border: solid; border-width: 2px 0 0 2px; transform: rotate(45deg); }
+  .icon-agent::before { inset: 2px 1px 5px; border: 2px solid; border-radius: 5px; }
+  .icon-agent::after { bottom: 2px; left: 5px; width: 6px; height: 6px; border-left: 2px solid; transform: skewY(-35deg); }
+  .icon-backend::before { inset: 2px; border: 2px solid; border-radius: 50% / 24%; }
+  .icon-backend::after { inset: 2px 2px auto; height: 7px; border-bottom: 2px solid; border-radius: 50%; }
+  .icon-operations::before, .icon-operations::after { inset: 2px 1px auto; height: 7px; border: 2px solid; border-radius: 2px; }
+  .icon-operations::after { top: 11px; }
+  .icon-certifications::before { inset: 1px 2px 2px; border: 2px solid; border-radius: 3px; }
+  .icon-certifications::after { left: 6px; top: 6px; width: 8px; height: 5px; border: solid; border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+  .icon-archive::before { inset: 5px 1px 2px; border: 2px solid; border-radius: 2px; }
+  .icon-archive::after { left: 1px; top: 2px; width: 8px; height: 5px; border: solid; border-width: 2px 2px 0; border-radius: 2px 2px 0 0; }
+  .panel-glyph { position: relative; width: 20px; height: 17px; border: 2px solid; border-radius: 4px; }
+  .panel-glyph::after { left: 4px; top: 0; bottom: 0; border-left: 2px solid; }
+  .sidebar-compact .desktop-menu :is(.nav-label, .topic-links) { display: none; }
+  .sidebar-compact .desktop-menu .menu-header { justify-content: center; padding-inline: 0; }
+  .sidebar-compact .desktop-menu .menu-links a { padding-inline: 0; justify-content: center; }
+}
 @media (max-width: 420px) {
   .masthead-inner:has(.menu-toggle:not([hidden])) .archive-nav { display: none; }
   .masthead-inner .mode { margin-left: auto; }

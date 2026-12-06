@@ -1,15 +1,35 @@
+{% macro menuLink(url, label, icon) %}
+<a href="{{ url | escape }}" aria-label="{{ label | escape }}" title="{{ label | escape }}">
+  <span class="nav-icon icon-{{ icon }}" aria-hidden="true"></span>
+  <span class="nav-label">{{ label | escape }}</span>
+</a>
+{% endmacro %}
+{% macro menuLinks() %}
+  {{ menuLink('/', '홈', 'home') }}
+  <h3 class="nav-label">요즘 공부하는 것들</h3>
+  {% for field in tracks %}{{ menuLink('/#track-' + field.id, field.name, field.id) }}{% endfor %}
+  <div class="menu-topics">
+    {{ menuLink('/archive/', '주제별 글', 'archive') }}
+    <div class="topic-links">
+      {% for topic in collections.articles | archivePosts | categories %}
+        <a href="/archive/?category={{ topic | urlencode }}">{{ topic | escape }}</a>
+      {% endfor %}
+    </div>
+  </div>
+{% endmacro %}
+<aside class="desktop-menu" aria-label="블로그 메뉴">
+  <div class="menu-header">
+    <h2 class="nav-label">블로그 메뉴</h2>
+    <button type="button" class="desktop-toggle" hidden aria-controls="desktop-navigation" aria-expanded="true" aria-label="사이드바 접기" title="사이드바 접기">
+      <span class="panel-glyph" aria-hidden="true"></span>
+    </button>
+  </div>
+  <nav class="menu-links" id="desktop-navigation" aria-label="블로그 탐색">{{ menuLinks() }}</nav>
+</aside>
 <dialog id="blog-menu" class="blog-menu" aria-labelledby="menu-title">
   <div class="menu-header">
     <h2 id="menu-title">블로그 메뉴</h2>
     <form method="dialog"><button class="menu-close" aria-label="블로그 메뉴 닫기" autofocus>×</button></form>
   </div>
-  <nav class="menu-links" aria-label="블로그 탐색">
-    <a href="/">홈</a>
-    <h3>요즘 공부하는 것들</h3>
-    {% for field in tracks %}<a href="/#track-{{ field.id }}">{{ field.name | escape }}</a>{% endfor %}
-    <h3><a href="/archive/">주제별 글</a></h3>
-    {% for topic in collections.articles | archivePosts | categories %}
-      <a href="/archive/?category={{ topic | urlencode }}">{{ topic | escape }}</a>
-    {% endfor %}
-  </nav>
+  <nav class="menu-links" aria-label="블로그 탐색">{{ menuLinks() }}</nav>
 </dialog>

@@ -84,6 +84,24 @@ function setupArchive(section) {
   render();
 }
 
+const desktopToggle = document.querySelector('.desktop-toggle');
+const desktopSize = matchMedia('(min-width: 1200px)');
+
+function updateDesktopToggle() {
+  const compact = document.documentElement.classList.contains('sidebar-compact');
+  desktopToggle.title = compact ? '사이드바 펼치기' : '사이드바 접기';
+  desktopToggle.setAttribute('aria-label', desktopToggle.title);
+  desktopToggle.setAttribute('aria-expanded', String(!compact));
+}
+
+desktopToggle.hidden = false;
+updateDesktopToggle();
+desktopToggle.addEventListener('click', () => {
+  const compact = document.documentElement.classList.toggle('sidebar-compact');
+  try { localStorage.setItem('hong-sidebar', compact ? 'compact' : 'expanded'); } catch {}
+  updateDesktopToggle();
+});
+
 const menu = document.querySelector('#blog-menu');
 const menuToggle = document.querySelector('.menu-toggle');
 if (menu && typeof menu.showModal === 'function') {
@@ -92,21 +110,30 @@ if (menu && typeof menu.showModal === 'function') {
     menu.showModal();
     menuToggle.setAttribute('aria-expanded', 'true');
   });
+  desktopSize.addEventListener('change', ({ matches }) => {
+    if (matches && menu.open) {
+      menu.close();
+      desktopToggle.focus({ preventScroll: true });
+    }
+  });
   menu.addEventListener('close', () => menuToggle.setAttribute('aria-expanded', 'false'));
   menu.addEventListener('click', event => {
     if (event.target === menu) {
       const rect = menu.getBoundingClientRect();
       if (event.clientX < rect.left || event.clientX >= rect.right ||
           event.clientY < rect.top || event.clientY >= rect.bottom) menu.close();
-      return;
-    }
-    const link = event.target.closest('a');
-    if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
-      menu.close();
-      if (location.pathname === '/' && link.hash.startsWith('#track-')) openLinkedTrack(link.hash);
     }
   });
 }
+
+document.querySelectorAll('.menu-links').forEach(nav => {
+  nav.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (menu.open) menu.close();
+    if (location.pathname === '/') openLinkedTrack(link.hash);
+  });
+});
 
 function openLinkedTrack(hash) {
   if (!hash.startsWith('#track-')) return;

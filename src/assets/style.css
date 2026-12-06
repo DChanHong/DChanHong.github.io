@@ -92,7 +92,7 @@ html:has(.blog-menu[open]) { overflow: hidden; }
 }
 .journal-intro { padding: clamp(26px, 4vw, 46px) 0 22px; }
 .journal-intro h1 { font-size: clamp(35px, 4.2vw, 55px); line-height: 1.25; letter-spacing: -.06em; }
-.track-board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 36px; }
+.track-board { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 36px; }
 .track-card { background: var(--subtle); border-radius: 16px; padding: 22px 24px; }
 .track-card h2 { font-size: 21px; letter-spacing: -.045em; }
 .track-card p { margin: 8px 0 12px; color: var(--muted); word-break: keep-all; }
@@ -161,11 +161,20 @@ html:has(.blog-menu[open]) { overflow: hidden; }
 .post-end { flex-wrap: wrap; margin-top: 46px; border-top: 1px solid var(--line); padding-top: 24px; font-size: 15px; }
 .adjacent-notes { display: grid; gap: 8px; margin-top: 32px; color: var(--accent); }
 .tags { width: 100%; display: flex; gap: 10px; flex-wrap: wrap; color: var(--muted); margin-bottom: 18px; }
+@media (min-width: 721px) {
+  .track-card {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    column-gap: 28px;
+    align-items: baseline;
+  }
+  .track-card p { margin: 0; }
+  .track-posts { grid-column: 2; }
+}
 @media (max-width: 720px) {
   .wrap { width: calc(100% - 40px); }
   .archive-nav { margin-right: 12px; }
   .masthead-inner { height: 60px; }
-  .track-board { grid-template-columns: 1fr; }
   .track-card { padding: 18px; }
   .track-posts ul { max-height: min(11rem, 40vh); }
   .byline { margin-top: 12px; }
